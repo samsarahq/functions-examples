@@ -6,11 +6,13 @@
 
 ---
 
-This function shows how to read the event that an Automation sends to a Function step. It runs when an Automation fires, parses the trigger context, and looks up the triggering vehicle through the Samsara API. It returns the vehicle name and VIN as step outputs that later steps in the Automation can use.
+This function shows how to read the event that an Automation sends to an inline function step, created with "Add a function" in the Automation builder. It runs when an Automation fires, parses the trigger context, and looks up the triggering vehicle with the Samsara SDK that the runtime provides. It returns the vehicle name and VIN as step outputs that later steps in the Automation can use.
 
 Automation events differ from alert events. The trigger source is `activity`, not `alert`. A top-level `assetId` is present only when you map it as an input in the Automation step. Always read optional keys with `event.get(...)`.
 
 ### Event Parameters
+
+The Automation adds these parameters at runtime. You do not configure them on the Function.
 
 | Parameter Name               | Description                                                                                              | Required |
 | ---------------------------- | -------------------------------------------------------------------------------------------------------- | -------- |
@@ -22,9 +24,9 @@ Automation events differ from alert events. The trigger source is `activity`, no
 
 ### Secrets
 
-| Secret Name       | Description                                     |
-| ----------------- | ----------------------------------------------- |
-| SAMSARA_API_TOKEN | Samsara API token with read access to vehicles |
+| Secret Name       | Description                                    |
+| ----------------- | ---------------------------------------------- |
+| SAMSARA_API_TOKEN | Samsara API token with the Read Vehicles scope |
 
 ### Disclaimer
 

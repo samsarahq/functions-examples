@@ -1,6 +1,7 @@
 import json
 
-import requests
+import samsara
+
 from samsarafnregion import get_region
 from samsarafnsecrets import get_secrets
 
@@ -8,10 +9,9 @@ from samsarafnsecrets import get_secrets
 def main(event, _):
     trigger_source = event["SamsaraFunctionTriggerSource"]
     if trigger_source != "activity":
-        print(
-            f"Trigger source {trigger_source} is not supported in this Function, skipping execution"
+        raise ValueError(
+            f"Trigger source {trigger_source} is not supported, run this Function as an Automation step"
         )
-        return
 
     # Keys added by the Automation for every run.
     automation_id = event.get("automationConfigId")
@@ -34,28 +34,17 @@ def main(event, _):
         print("No assetId input mapped for this trigger, skipping vehicle lookup")
         return {"vehicleName": "", "vehicleVin": ""}
 
-    vehicle = get_vehicle(asset_id)
-    print(
-        {
-            "vehicle": {
-                key: vehicle.get(key) for key in ["id", "name", "vin", "licensePlate"]
-            }
-        }
-    )
+    vehicle = get_client().vehicles.get(id=asset_id).data
+    print({"vehicle": {"id": vehicle.id, "name": vehicle.name, "vin": vehicle.vin}})
 
     # Keys of the returned object become step outputs when declared under
     # "Outputs" in the Automation step, so later steps can use them.
-    return {
-        "vehicleName": vehicle.get("name", ""),
-        "vehicleVin": vehicle.get("vin", ""),
-    }
+    return {"vehicleName": vehicle.name or "", "vehicleVin": vehicle.vin or ""}
 
 
-def get_vehicle(vehicle_id: str) -> dict:
-    response = requests.get(
-        f"{get_region().to_api_url()}/fleet/vehicles/{vehicle_id}",
-        headers={"Authorization": f"Bearer {get_secrets()['SAMSARA_API_TOKEN']}"},
-        timeout=10,
+def get_client() -> samsara.Samsara:
+    # The runtime provides the bare SDK; load the token from the Function secrets and pass it in.
+    return samsara.Samsara(
+        token=get_secrets()["SAMSARA_API_TOKEN"],
+        base_url=get_region().to_api_url(),
     )
-    response.raise_for_status()
-    return response.json()["data"]
