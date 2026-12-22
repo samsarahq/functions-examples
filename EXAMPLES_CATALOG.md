@@ -13,6 +13,7 @@ Focused patterns that demonstrate a single Samsara Functions capability.
 |---------|-------------|
 | [access-bundle-content](https://github.com/samsarahq/functions-examples/tree/main/basic/access-bundle-content) | Access files bundled with the Function and print their contents. |
 | [additional-python-dependencies](https://github.com/samsarahq/functions-examples/tree/main/basic/additional-python-dependencies) | Demonstrates vendoring extra Python dependencies into the bundle and using them. |
+| [automation-trigger-payload](https://github.com/samsarahq/functions-examples/tree/main/basic/automation-trigger-payload) | Parse the event an Automation sends to a Function step, look up the triggering vehicle, and return step outputs. |
 | [correlation-logging](https://github.com/samsarahq/functions-examples/tree/main/basic/correlation-logging) | Structured, correlation-aware logging with optional JSON output and custom levels. |
 | [just-secrets](https://github.com/samsarahq/functions-examples/tree/main/basic/just-secrets) | Demonstrates retrieving configured secrets at runtime and logging the count. |
 | [persistent-storage](https://github.com/samsarahq/functions-examples/tree/main/basic/persistent-storage) | Use shared persistent storage and a lightweight key/value database across runs. |
