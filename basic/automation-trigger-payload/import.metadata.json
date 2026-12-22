@@ -2,12 +2,6 @@
   "$schema": "https://raw.githubusercontent.com/samsarahq/functions-examples/refs/heads/main/.schemas/importMetadata.schema.json",
   "name": "automation-trigger-payload",
   "description": "Parse the event an Automation sends to a Function step, look up the triggering vehicle, and return step outputs.",
-  "eventParameters": {
-    "automationConfigId": "",
-    "automationIncidentTime": "",
-    "_triggerData": "",
-    "assetId": ""
-  },
   "secretsKeys": ["SAMSARA_API_TOKEN"],
   "handler": "function.main"
 }
