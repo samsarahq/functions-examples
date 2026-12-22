@@ -1,7 +1,4 @@
-import json
-
 import samsara
-
 from samsarafnregion import get_region
 from samsarafnsecrets import get_secrets
 
@@ -13,19 +10,9 @@ def main(event, _):
             f"Trigger source {trigger_source} is not supported, run this Function as an Automation step"
         )
 
-    # Keys added by the Automation for every run.
+    # Key added by the Automation for every run.
     automation_id = event.get("automationConfigId")
-    incident_time_ms = event.get("automationIncidentTime")
-
-    # The raw trigger arrives as a JSON string, so parse it before use.
-    trigger_data = json.loads(event.get("_triggerData") or "{}")
-    print(
-        {
-            "automationId": automation_id,
-            "incidentTimeMs": incident_time_ms,
-            "triggerData": trigger_data,
-        }
-    )
+    print({"automationId": automation_id})
 
     # Inputs mapped in the Automation step (e.g. "Trigger Asset" named "assetId").
     # Not every trigger exposes an asset, so never index the event directly.

@@ -10,6 +10,8 @@ This function shows how to read the event that an Automation sends to an inline 
 
 Automation events differ from alert events. The trigger source is `activity`, not `alert`. A top-level `assetId` is present only when you map it as an input in the Automation step. Always read optional keys with `event.get(...)`.
 
+On an inline step, trigger context reaches the Function only through the Inputs mapper. Inline steps do not receive a raw trigger payload. Legacy standalone "Execute Function" steps can also receive `automationIncidentTime` and a `_triggerData` JSON string; inline steps created with "Add a function" do not.
+
 ### Event Parameters
 
 The Automation adds these parameters at runtime. You do not configure them on the Function.
@@ -18,8 +20,6 @@ The Automation adds these parameters at runtime. You do not configure them on th
 | ---------------------------- | -------------------------------------------------------------------------------------------------------- | -------- |
 | SamsaraFunctionTriggerSource | Trigger source: "activity" for Automation runs                                                           | Yes      |
 | automationConfigId           | ID of the Automation that ran the Function                                                               | No       |
-| automationIncidentTime       | Trigger time in milliseconds, when the trigger provides it                                               | No       |
-| \_triggerData                | Raw trigger context as a JSON string, when enabled for the organization; parse it with `json.loads`      | No       |
 | assetId                      | Vehicle ID, mapped in the Automation step under Inputs (for example "Trigger Asset", named `assetId`)    | No       |
 
 ### Secrets
