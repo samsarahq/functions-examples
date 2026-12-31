@@ -11,8 +11,6 @@ SAMSARA_USER_RETRIEVAL_API_URL = "https://api.samsara.com/users/{userId}"
 LIMIT_N_DRIVERS_PER_COACH = 10
 SCORE_PERIOD_SIZE_DAYS = 11
 
-WEBHOOK_URL = "https://hooks.slack.com/triggers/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"
-
 
 class FunctionContext:
     def __init__(self):
@@ -64,7 +62,7 @@ def driver_safety_scores(context, driverId):
 
         scores.append(int(response.json()["safetyScore"]))
 
-    return {"previous_score": scores[0], "current_score": scores[1]}
+    return {"previous_score": scores[1], "current_score": scores[0]}
 
 
 def driver_coach_assignments(context):
